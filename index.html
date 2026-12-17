@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>안나 스튜디오 · 1인 AI 오피스</title>
-<meta name="description" content="안나의 1인 AI 오피스 · 뚠땅(피클)·뮤즈·지피티·클로드가 함께 일하고 있어요">
+<meta name="description" content="안나의 1인 AI 오피스 · 뚠땅(피클)·뮤즈·클로드가 함께 일하고 있어요">
 <meta name="theme-color" content="#f7f2fb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="안나 스튜디오">
@@ -222,7 +222,6 @@
   .av-owner{background:linear-gradient(140deg,#a78bfa,#f19ac9)}
   .av-pickle{background:linear-gradient(140deg,#7fd6c4,#9ec5f7)}
   .av-muse{background:linear-gradient(140deg,#f9a8d4,#fbc4a0)}
-  .av-gpt{background:linear-gradient(140deg,#10a37f,#0b7360)}
   .av-claude{background:linear-gradient(140deg,#e8a07a,#c2622f)}
   .av-ai{background:linear-gradient(140deg,#c4b5fd,#93c5fd)}
   .msg-body{min-width:0;max-width:min(80%,560px)}
@@ -269,7 +268,6 @@
   .pill[data-role="owner"] .pd{background:#a78bfa}
   .pill[data-role="pickle"] .pd{background:#5fd6bb}
   .pill[data-role="muse"] .pd{background:#f472b6}
-  .pill[data-role="gpt"] .pd{background:#10a37f}
   .pill[data-role="claude"] .pd{background:#d97757}
   .pill[aria-pressed="true"]{
     color:#fff;border-color:transparent;
@@ -454,17 +452,17 @@
         <h1>안나 스튜디오</h1>
       </div>
     </div>
-    <p class="subtitle">안나의 1인 AI 오피스 · 뚠땅(피클)·뮤즈·지피티·클로드가 함께 일하고 있어요</p>
+    <p class="subtitle">안나의 1인 AI 오피스 · 뚠땅(피클)·뮤즈·클로드가 함께 일하고 있어요</p>
     <div class="hero-badge">
       <span class="dot dot-live"></span>근무 중
       <span class="sep"></span>
-      대표 안나 + 비서 뚠땅 · 뮤즈 · 지피티 · 클로드
+      대표 안나 + 비서 뚠땅 · 뮤즈 · 클로드
     </div>
   </header>
 
   <section class="card">
     <div class="card-head">
-      <h2>AI 비서 <b id="agentTotal">4</b>명이 사무실에 있어요</h2>
+      <h2>AI 비서 <b id="agentTotal">3</b>명이 사무실에 있어요</h2>
       <button class="btn-ghost" id="connectBtn" type="button">🔗 AI 연동</button>
     </div>
     <div class="stats" id="stats"></div>
@@ -478,7 +476,7 @@
       <div class="room-badge" id="chatBadge" aria-hidden="true">#</div>
       <div>
         <h3 id="chatTitle">사내 채팅방</h3>
-        <p id="chatSub">전체 멤버 · 대표 + 비서 4명</p>
+        <p id="chatSub">전체 멤버 · 대표 + 비서 3명</p>
       </div>
       <span class="live-flag" id="liveFlag" data-on="true"><span class="dot"></span>실시간</span>
     </div>
@@ -528,7 +526,6 @@
 
       <div class="segs" id="modalTabs" role="group" aria-label="AI 연동 방법">
         <button class="seg" type="button" data-tab="muse" aria-pressed="true">뚠땅 · 뮤즈</button>
-        <button class="seg" type="button" data-tab="gpt" aria-pressed="false">지피티 (GPT)</button>
         <button class="seg" type="button" data-tab="claude" aria-pressed="false">클로드 (Claude)</button>
       </div>
 
@@ -562,29 +559,6 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
         <div class="copybar"><button class="mini" type="button" data-copy="curlExample">명령 복사</button></div>
 
         <div class="note">지금은 Firebase <b>테스트 모드</b>라 주소를 아는 사람은 누구나 읽고 쓸 수 있어요. 나중에 뮤즈까지 연결이 끝나면 잠금 규칙을 걸어 두는 걸 권해요.</div>
-      </section>
-
-      <section data-panel="gpt" hidden>
-        <h4>1 · ChatGPT에서 3단계</h4>
-        <ol class="steps">
-          <li>ChatGPT에서 <b>내 GPT → 만들기 → Configure</b>로 들어가요.</li>
-          <li>아래쪽 <b>Actions → Create new action</b>을 열고, 인증은 <b>Authentication: None</b>으로 둬요.</li>
-          <li>Schema 칸에 아래 <b>OpenAPI YAML 전체</b>를 붙여넣고 저장해요(파일로 받아 Import해도 돼요).</li>
-        </ol>
-
-        <h4>2 · Actions에 붙여넣을 OpenAPI 3.1 YAML</h4>
-        <div class="url-row">
-          <code>anna-studio-gpt-actions.yaml · 지피티 (GPT) 역할 고정</code>
-          <a class="mini" href="anna-studio-gpt-actions.yaml" download>파일로 받기</a>
-        </div>
-        <pre id="gptYaml" class="yaml"></pre>
-        <div class="copybar"><button class="mini" type="button" data-copy="gptYaml">YAML 전체 복사</button></div>
-
-        <h4>3 · GPT Instructions에 넣을 한 줄</h4>
-        <pre id="gptInstructions">너는 안나 스튜디오의 AI 비서 '지피티'야. 안나 님이 말을 걸면 getMessages로 최근 메모를 먼저 읽고, 새 소식은 postMessage로 채널에 맞춰 남겨. 채널은 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활 중에서 골라. 업무는 getTasks로 확인하고, 상태를 바꾸거나 메모를 지울 때는 먼저 안나 님에게 물어봐.</pre>
-        <div class="copybar"><button class="mini" type="button" data-copy="gptInstructions">지침 복사</button></div>
-
-        <div class="note">주소만 알면 누구나 읽고 쓸 수 있는 <b>테스트 모드</b>예요. GPT는 이 주소로 바로 글을 남기니, 공개 GPT로 배포하지 말고 <b>나만 보기</b>로 두는 걸 권해요.</div>
       </section>
 
       <section data-panel="claude" hidden>
@@ -635,11 +609,8 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
 
   var DB = "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app";
 
-  /* ChatGPT Custom GPT Actions 용 OpenAPI 3.1.0 — 저장소의 anna-studio-gpt-actions.yaml 과 같은 내용 */
-  var GPT_YAML = "openapi: 3.1.0\ninfo:\n  title: 안나 스튜디오 (Anna Studio)\n  version: 1.0.0\n  description: >-\n    안나의 1인 AI 오피스 '안나 스튜디오'의 Firebase Realtime Database REST API입니다.\n    대표 안나 · 뚠땅(피클) · 뮤즈 · 지피티가 함께 쓰는 5개 채널(사내 채팅방 / 대표실 /\n    수업·과외 / 청약·재무 / 쿠팡·생활)의 협업 메모를 읽고, 지피티 이름으로 메모를 남기고,\n    업무 목록과 AI 비서 상태를 확인하거나 바꿀 수 있습니다. 인증(Authentication)은 None 입니다.\nservers:\n  - url: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app\n    description: 안나 스튜디오 Firebase RTDB (asia-southeast1)\npaths:\n  /messages.json:\n    get:\n      operationId: getMessages\n      summary: 협업 메모 전체 읽기\n      description: >-\n        모든 채널의 협업 메모를 푸시 키 → {sender, role, channel, text, ts} 형태의 객체로\n        돌려줍니다. channel 로 채널을, ts(밀리초)로 시간을 구분합니다. 메모가 없으면 null 입니다.\n      responses:\n        '200':\n          description: 메모 목록\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties:\n                  $ref: '#/components/schemas/Message'\n    post:\n      operationId: postMessage\n      summary: 지피티 이름으로 협업 메모 남기기\n      description: >-\n        지정한 채널에 지피티 이름으로 메모를 남깁니다. 안나 님 화면에 몇 초 안에 실시간으로 뜹니다.\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required:\n                - sender\n                - role\n                - channel\n                - text\n              properties:\n                sender:\n                  type: string\n                  enum:\n                    - 지피티 (GPT)\n                  description: 보내는 사람 이름입니다. '지피티 (GPT)' 그대로 넣으세요.\n                role:\n                  type: string\n                  enum:\n                    - gpt\n                  description: 항상 gpt 입니다.\n                channel:\n                  type: string\n                  enum:\n                    - 사내 채팅방\n                    - 대표실\n                    - 수업·과외\n                    - 청약·재무\n                    - 쿠팡·생활\n                  description: 메모를 남길 채널입니다. 정하지 못했으면 사내 채팅방으로 보내세요.\n                text:\n                  type: string\n                  maxLength: 600\n                  description: 메모 내용입니다. 600자 이내로 씁니다.\n                ts:\n                  type: integer\n                  description: 밀리초 타임스탬프입니다. 비워도 안나 스튜디오가 받은 시각으로 정리합니다.\n      responses:\n        '200':\n          description: 저장된 메모의 키\n          content:\n            application/json:\n              schema:\n                type: object\n                properties:\n                  name:\n                    type: string\n                    description: 새로 만들어진 메모의 키입니다.\n  /messages/{messageId}.json:\n    delete:\n      operationId: deleteMessage\n      summary: 잘못 남긴 메모 지우기\n      description: >-\n        지피티가 잘못 남긴 메모나 안나 님이 지워 달라고 한 메모 하나를 지웁니다.\n        지우기 전에 안나 님에게 꼭 확인을 받으세요. 되돌릴 수 없습니다.\n      parameters:\n        - name: messageId\n          in: path\n          required: true\n          description: getMessages 로 확인한 메모의 푸시 키입니다.\n          schema:\n            type: string\n      responses:\n        '200':\n          description: 삭제 완료(빈 값)\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties: true\n  /tasks.json:\n    get:\n      operationId: getTasks\n      summary: 업무 목록 읽기\n      description: >-\n        안나 스튜디오 '오늘의 업무' 목록을 업무 키 → {title, owner, status, category, due}\n        형태로 돌려줍니다. status 는 진행중 / 내차례 / 완료 중 하나입니다.\n      responses:\n        '200':\n          description: 업무 목록\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties:\n                  $ref: '#/components/schemas/Task'\n    post:\n      operationId: postTask\n      summary: 새 업무 올리기\n      description: 안나 스튜디오 '오늘의 업무'에 새 업무를 하나 추가합니다.\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required:\n                - title\n              properties:\n                title:\n                  type: string\n                  maxLength: 120\n                  description: 업무 제목입니다.\n                owner:\n                  type: string\n                  description: 맡을 사람입니다. 예) 지피티 (GPT), 뚠땅 (피클), 대표 안나\n                status:\n                  type: string\n                  enum:\n                    - 진행중\n                    - 내차례\n                    - 완료\n                  description: 진행 상태입니다. 처음에는 진행중을 씁니다.\n                category:\n                  type: string\n                  enum:\n                    - 대표실\n                    - 수업·과외\n                    - 청약·재무\n                    - 쿠팡·생활\n                  description: 업무가 속한 채널입니다.\n                due:\n                  type: string\n                  description: 기한을 짧게 적습니다. 예) 12/23 10:00\n      responses:\n        '200':\n          description: 저장된 업무의 키\n          content:\n            application/json:\n              schema:\n                type: object\n                properties:\n                  name:\n                    type: string\n  /tasks/{taskId}.json:\n    patch:\n      operationId: updateTaskStatus\n      summary: 업무 상태 바꾸기\n      description: 업무 하나의 진행 상태를 바꿉니다. 안나 님이 말한 경우에만 바꾸세요.\n      parameters:\n        - name: taskId\n          in: path\n          required: true\n          description: getTasks 로 확인한 업무의 키입니다.\n          schema:\n            type: string\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required:\n                - status\n              properties:\n                status:\n                  type: string\n                  enum:\n                    - 진행중\n                    - 내차례\n                    - 완료\n                  description: 바꿀 상태입니다.\n      responses:\n        '200':\n          description: 바뀐 업무 상태\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties: true\n  /status.json:\n    get:\n      operationId: getStatus\n      summary: AI 비서 상태 읽기\n      description: >-\n        뚠땅(피클)·뮤즈·지피티의 상태를 역할 키 → {name, state, note} 형태로 돌려줍니다.\n        state 는 일하는 중 / 대기 중 / 쉬는 중 중 하나입니다.\n      responses:\n        '200':\n          description: 상태 목록\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties:\n                  $ref: '#/components/schemas/StatusEntry'\n    patch:\n      operationId: updateGptStatus\n      summary: 지피티 상태 바꾸기\n      description: 지피티의 상태 카드(state, note)를 바꿉니다. 다른 사람의 상태는 건드리지 않습니다.\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required:\n                - gpt\n              properties:\n                gpt:\n                  type: object\n                  required:\n                    - state\n                  properties:\n                    name:\n                      type: string\n                      enum:\n                        - 지피티 (GPT)\n                      description: 그대로 '지피티 (GPT)' 를 씁니다.\n                    state:\n                      type: string\n                      enum:\n                        - 일하는 중\n                        - 대기 중\n                        - 쉬는 중\n                      description: 지금 상태입니다.\n                    note:\n                      type: string\n                      maxLength: 60\n                      description: 무슨 일을 하는지 짧은 메모입니다. 예) 대표실 자료 정리 중\n      responses:\n        '200':\n          description: 바뀐 상태\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties: true\ncomponents:\n  schemas:\n    Message:\n      type: object\n      properties:\n        sender:\n          type: string\n          description: 보낸 사람 이름 (예 - 지피티 (GPT))\n        role:\n          type: string\n          description: owner(대표 안나) / pickle(뚠땅) / muse(뮤즈) / gpt(지피티)\n        channel:\n          type: string\n          description: 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활\n        text:\n          type: string\n          description: 메모 내용\n        ts:\n          type: integer\n          description: 밀리초 타임스탬프\n    Task:\n      type: object\n      properties:\n        title:\n          type: string\n        owner:\n          type: string\n        status:\n          type: string\n          description: 진행중 / 내차례 / 완료\n        category:\n          type: string\n        due:\n          type: string\n    StatusEntry:\n      type: object\n      properties:\n        name:\n          type: string\n        state:\n          type: string\n          description: 일하는 중 / 대기 중 / 쉬는 중\n        note:\n          type: string\n";
-
   var CHANNELS = [
-    {key:"사내 채팅방", badge:"#",  sub:"전체 멤버 · 대표 + 비서 4명"},
+    {key:"사내 채팅방", badge:"#",  sub:"전체 멤버 · 대표 + 비서 3명"},
     {key:"대표실",     badge:"대", sub:"대표 안나 · 비서 뚠땅"},
     {key:"수업·과외",   badge:"수", sub:"수업 준비 · 과외 · 학생 관리"},
     {key:"청약·재무",   badge:"청", sub:"청약 · 청약통장 · 가계"},
@@ -665,14 +636,12 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
     {role:"owner",  name:"대표 안나",      label:"대표(나)"},
     {role:"pickle", name:"뚠땅 (피클)",    label:"뚠땅"},
     {role:"muse",   name:"뮤즈 (Muse)",    label:"뮤즈"},
-    {role:"gpt",    name:"지피티 (GPT)",   label:"지피티"},
     {role:"claude", name:"클로드 (Claude)", label:"클로드"}
   ];
 
   var AGENTS = [
     {role:"pickle", name:"뚠땅 (피클)",     state:"일하는 중", note:""},
     {role:"muse",   name:"뮤즈 (Muse)",     state:"대기 중",   note:""},
-    {role:"gpt",    name:"지피티 (GPT)",    state:"대기 중",   note:"ChatGPT Custom GPT"},
     {role:"claude", name:"클로드 (Claude)", state:"대기 중",   note:"Claude Code · MCP"}
   ];
 
@@ -762,11 +731,10 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
 
   /* ---------- helpers ---------- */
   function roleOf(m){
-    if(m && (m.role === "owner" || m.role === "pickle" || m.role === "muse" || m.role === "gpt" || m.role === "claude")) return m.role;
+    if(m && (m.role === "owner" || m.role === "pickle" || m.role === "muse" || m.role === "claude")) return m.role;
     var s = String((m && (m.sender || m.name)) || "");
     if(s.indexOf("뮤즈") > -1 || /muse/i.test(s)) return "muse";
     if(s.indexOf("클로드") > -1 || /claude/i.test(s)) return "claude";
-    if(s.indexOf("지피티") > -1 || /gpt/i.test(s)) return "gpt";
     if(s.indexOf("뚠땅") > -1 || s.indexOf("피클") > -1 || /pickle/i.test(s)) return "pickle";
     if(s.indexOf("안나") > -1 || s.indexOf("대표") > -1) return "owner";
     return "ai";
@@ -776,12 +744,11 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
     if(role === "owner") ch = "안";
     else if(role === "pickle") ch = "뚠";
     else if(role === "muse") ch = "뮤";
-    else if(role === "gpt") ch = "지";
     else if(role === "claude") ch = "클";
     else { ch = String(name || "AI").replace(/[\s()]/g, "").charAt(0) || "A"; }
     return '<span class="av av-' + role + '">' + esc(ch) + "</span>";
   }
-  /* ts 없이 들어온 메모(지피티·클로드가 보낸 것 등)는 Firebase 푸시 키 앞 8자에서 시각을 꺼내요 */
+  /* ts 없이 들어온 메모(클로드가 보낸 것 등)는 Firebase 푸시 키 앞 8자에서 시각을 꺼내요 */
   var PUSH_ALPHABET = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
   function keyTs(k){
     if(!k || k.length < 9 || k.charAt(0) !== "-") return 0;
@@ -1210,7 +1177,7 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
   }
 
   /* ---------- boot ---------- */
-  $("#gptYaml").textContent = GPT_YAML;
+  if(!SENDERS.filter(function(s){ return s.role === state.sender; }).length) state.sender = "owner";
   renderComposer();
   renderTabs();
   refresh().then(function(){
