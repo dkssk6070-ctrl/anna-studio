@@ -173,6 +173,7 @@
 
   /* ---------- chat ---------- */
   .view{padding:0;overflow:hidden}
+  #view-plan{padding:16px}
   .chat-head{
     display:flex;align-items:center;gap:11px;
     padding:15px 16px 13px;
@@ -295,7 +296,7 @@
   .btn-send:active{transform:scale(.97)}
 
   /* ---------- floor plan ---------- */
-  .plan{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+  .plan{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
   .room{
     position:relative;text-align:left;
     padding:13px 13px 11px;border-radius:18px;
@@ -412,6 +413,7 @@
     .stat b{font-size:19px}
     .stat span{font-size:11px}
     .msg-list{padding:18px 20px 8px}
+    #view-plan{padding:20px}
     .composer{padding:13px 18px 16px}
     .bubble{font-size:13.5px}
   }
@@ -546,10 +548,10 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
 
   var CHANNELS = [
     {key:"사내 채팅방", badge:"#",  sub:"전체 멤버 · 대표 + 비서 2명"},
-    {key:"대표실",     badge:"🏛", sub:"대표 안나 · 비서 뚠땅"},
-    {key:"수업·과외",   badge:"📚", sub:"수업 준비 · 과외 · 학생 관리"},
-    {key:"청약·재무",   badge:"🏠", sub:"청약 · 청약통장 · 가계"},
-    {key:"쿠팡·생활",   badge:"🛒", sub:"리뷰 · 체험단 · 생활"}
+    {key:"대표실",     badge:"대", sub:"대표 안나 · 비서 뚠땅"},
+    {key:"수업·과외",   badge:"수", sub:"수업 준비 · 과외 · 학생 관리"},
+    {key:"청약·재무",   badge:"청", sub:"청약 · 청약통장 · 가계"},
+    {key:"쿠팡·생활",   badge:"쿠", sub:"리뷰 · 체험단 · 생활"}
   ];
 
   var SENDERS = [
