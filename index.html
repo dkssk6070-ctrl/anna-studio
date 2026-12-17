@@ -13,7 +13,7 @@
   :root{
     --ink:#3b3049;
     --ink-soft:#6b5f7c;
-    --ink-mute:#9a8fae;
+    --ink-mute:#8d809f;
     --violet:#8b5cf6;
     --violet-deep:#7c3aed;
     --pink:#f472b6;
@@ -612,15 +612,22 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
   }
 
   var refreshing = false;
+  var lastSig = "";
+  function sigOf(){
+    return JSON.stringify([state.messages || {}, state.status || {}, state.tasks || {}]);
+  }
   function refresh(){
     if(refreshing) return Promise.resolve();
     refreshing = true;
     return Promise.all([getJSON("/messages"), getJSON("/status"), getJSON("/tasks")])
       .then(function(res){
+        var sig = JSON.stringify([res[0] || {}, res[1] || {}, res[2] || {}]);
+        setOnline(true);
+        if(sig === lastSig) return;   /* nothing new — leave the screen untouched */
+        lastSig = sig;
         state.messages = res[0] || {};
         state.status = res[1] || {};
         state.tasks = res[2] || {};
-        setOnline(true);
         renderAll();
       })
       .catch(function(){ setOnline(false); })
@@ -1020,11 +1027,11 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
         var d = JSON.parse(ev.data);
         if(d.path === "/" || d.path === ""){
           state.messages = d.data || {};
-          renderAll();
         } else if(d.path.indexOf("/") === 1 && d.data){
           state.messages[d.path.slice(1)] = d.data;
-          renderAll();
         }
+        lastSig = sigOf();
+        renderAll();
         setOnline(true);
       }catch(err){}
     });
@@ -1033,6 +1040,7 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
         var d = JSON.parse(ev.data);
         var v = d.data || {};
         for(var k in v){ state.messages[k] = v[k]; }
+        lastSig = sigOf();
         renderAll();
         setOnline(true);
       }catch(err){}
