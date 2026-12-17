@@ -617,15 +617,23 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
 
   var refreshing = false;
   var lastSig = "";
+  function stable(v){
+    if(v === null || typeof v !== "object") return JSON.stringify(v);
+    if(Array.isArray(v)) return "[" + v.map(stable).join(",") + "]";
+    var keys = Object.keys(v).sort();
+    var parts = [];
+    for(var i = 0; i < keys.length; i++){ parts.push(JSON.stringify(keys[i]) + ":" + stable(v[keys[i]])); }
+    return "{" + parts.join(",") + "}";
+  }
   function sigOf(){
-    return JSON.stringify([state.messages || {}, state.status || {}, state.tasks || {}]);
+    return stable([state.messages || {}, state.status || {}, state.tasks || {}]);
   }
   function refresh(){
     if(refreshing) return Promise.resolve();
     refreshing = true;
     return Promise.all([getJSON("/messages"), getJSON("/status"), getJSON("/tasks")])
       .then(function(res){
-        var sig = JSON.stringify([res[0] || {}, res[1] || {}, res[2] || {}]);
+        var sig = stable([res[0] || {}, res[1] || {}, res[2] || {}]);
         setOnline(true);
         if(sig === lastSig) return;   /* nothing new — leave the screen untouched */
         lastSig = sig;
