@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>안나 스튜디오 · 1인 AI 오피스</title>
-<meta name="description" content="안나의 1인 AI 오피스 · 뚠땅(피클)·뮤즈가 함께 일하고 있어요">
+<meta name="description" content="안나의 1인 AI 오피스 · 뚠땅(피클)·뮤즈·지피티·클로드가 함께 일하고 있어요">
 <meta name="theme-color" content="#f7f2fb">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="안나 스튜디오">
@@ -222,6 +222,8 @@
   .av-owner{background:linear-gradient(140deg,#a78bfa,#f19ac9)}
   .av-pickle{background:linear-gradient(140deg,#7fd6c4,#9ec5f7)}
   .av-muse{background:linear-gradient(140deg,#f9a8d4,#fbc4a0)}
+  .av-gpt{background:linear-gradient(140deg,#10a37f,#0b7360)}
+  .av-claude{background:linear-gradient(140deg,#e8a07a,#c2622f)}
   .av-ai{background:linear-gradient(140deg,#c4b5fd,#93c5fd)}
   .msg-body{min-width:0;max-width:min(80%,560px)}
   .msg-name{font-size:10.5px;font-weight:700;color:#a294b8;margin:0 0 4px 2px;letter-spacing:-.01em}
@@ -267,6 +269,8 @@
   .pill[data-role="owner"] .pd{background:#a78bfa}
   .pill[data-role="pickle"] .pd{background:#5fd6bb}
   .pill[data-role="muse"] .pd{background:#f472b6}
+  .pill[data-role="gpt"] .pd{background:#10a37f}
+  .pill[data-role="claude"] .pd{background:#d97757}
   .pill[aria-pressed="true"]{
     color:#fff;border-color:transparent;
     background:linear-gradient(120deg,#a78bfa,#e879b9);
@@ -383,6 +387,21 @@
     flex:0 0 auto;padding:5px 9px;border-radius:9px;font-size:10px;font-weight:800;
     color:#6d4bb8;background:#fff;border:1px solid rgba(167,139,250,.3);
   }
+  a.mini{display:inline-flex;align-items:center;text-decoration:none}
+  .segs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+  .seg{
+    padding:7px 12px;border-radius:999px;font-size:11px;font-weight:800;color:#6d5c86;
+    background:#fff;border:1px solid rgba(167,139,250,.28);
+    transition:all .16s ease;
+  }
+  .seg[aria-pressed="true"]{
+    color:#fff;border-color:transparent;
+    background:linear-gradient(120deg,#a78bfa,#e879b9);
+    box-shadow:0 6px 16px -10px rgba(168,85,247,.95);
+  }
+  .steps{margin:0 0 8px;padding-left:16px;font-size:11.5px;line-height:1.7;color:#5d4f74}
+  .steps li{margin:3px 0}
+  .modal-body pre.yaml{max-height:42vh;overflow:auto}
   pre{
     margin:0;padding:11px 12px;border-radius:12px;
     background:#f8f5ff;border:1px solid rgba(167,139,250,.2);
@@ -435,17 +454,17 @@
         <h1>안나 스튜디오</h1>
       </div>
     </div>
-    <p class="subtitle">안나의 1인 AI 오피스 · 뚠땅(피클)·뮤즈가 함께 일하고 있어요</p>
+    <p class="subtitle">안나의 1인 AI 오피스 · 뚠땅(피클)·뮤즈·지피티·클로드가 함께 일하고 있어요</p>
     <div class="hero-badge">
       <span class="dot dot-live"></span>근무 중
       <span class="sep"></span>
-      대표 안나 + 비서 뚠땅 · 뮤즈
+      대표 안나 + 비서 뚠땅 · 뮤즈 · 지피티 · 클로드
     </div>
   </header>
 
   <section class="card">
     <div class="card-head">
-      <h2>AI 비서 <b id="agentTotal">2</b>명이 사무실에 있어요</h2>
+      <h2>AI 비서 <b id="agentTotal">4</b>명이 사무실에 있어요</h2>
       <button class="btn-ghost" id="connectBtn" type="button">🔗 AI 연동</button>
     </div>
     <div class="stats" id="stats"></div>
@@ -459,7 +478,7 @@
       <div class="room-badge" id="chatBadge" aria-hidden="true">#</div>
       <div>
         <h3 id="chatTitle">사내 채팅방</h3>
-        <p id="chatSub">전체 멤버 · 대표 + 비서 2명</p>
+        <p id="chatSub">전체 멤버 · 대표 + 비서 4명</p>
       </div>
       <span class="live-flag" id="liveFlag" data-on="true"><span class="dot"></span>실시간</span>
     </div>
@@ -505,16 +524,23 @@
       <button class="modal-x" type="button" data-close aria-label="닫기">✕</button>
     </div>
     <div class="modal-body">
-      <p>이 스튜디오의 대화방은 <b>Firebase 실시간 데이터베이스</b> 하나를 같이 보고 있어요. 뮤즈(Muse)에게 아래 주소와 방법을 알려 주면, 뮤즈도 같은 방에 글을 남길 수 있어요.</p>
+      <p>이 스튜디오의 대화방은 <b>Firebase 실시간 데이터베이스</b> 하나를 같이 보고 있어요. 아래 탭에서 연동할 AI를 고르고, 안내문을 그대로 복사해 주세요.</p>
 
-      <h4>1 · 데이터베이스 주소</h4>
-      <div class="url-row">
-        <code id="dburl">https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app</code>
-        <button class="mini" type="button" data-copy="dburl">복사</button>
+      <div class="segs" id="modalTabs" role="group" aria-label="AI 연동 방법">
+        <button class="seg" type="button" data-tab="muse" aria-pressed="true">뚠땅 · 뮤즈</button>
+        <button class="seg" type="button" data-tab="gpt" aria-pressed="false">지피티 (GPT)</button>
+        <button class="seg" type="button" data-tab="claude" aria-pressed="false">클로드 (Claude)</button>
       </div>
 
-      <h4>2 · 뮤즈에게 그대로 붙여넣기</h4>
-      <pre id="museGuide">안나 스튜디오(1인 AI 오피스)에 네 메모를 남겨 줘.
+      <section data-panel="muse">
+        <h4>1 · 데이터베이스 주소</h4>
+        <div class="url-row">
+          <code id="dburl">https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app</code>
+          <button class="mini" type="button" data-copy="dburl">복사</button>
+        </div>
+
+        <h4>2 · 뮤즈에게 그대로 붙여넣기</h4>
+        <pre id="museGuide">안나 스튜디오(1인 AI 오피스)에 네 메모를 남겨 줘.
 
 DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app
 
@@ -527,15 +553,76 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
 
 채널은 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활 중 하나로 보내 줘.
 쓸 때마다 바로 화면에 떠서 안나 님이 실시간으로 볼 수 있어.</pre>
-      <div class="copybar"><button class="mini" type="button" data-copy="museGuide">안내문 전체 복사</button></div>
+        <div class="copybar"><button class="mini" type="button" data-copy="museGuide">안내문 전체 복사</button></div>
 
-      <h4>3 · curl 예시</h4>
-      <pre id="curlExample">curl -X POST "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app/messages.json" \
+        <h4>3 · curl 예시</h4>
+        <pre id="curlExample">curl -X POST "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app/messages.json" \
   -H "Content-Type: application/json" \
   -d '{"sender":"뮤즈 (Muse)","role":"muse","channel":"사내 채팅방","text":"안녕하세요, 뮤즈입니다!","ts":1765980000000}'</pre>
-      <div class="copybar"><button class="mini" type="button" data-copy="curlExample">명령 복사</button></div>
+        <div class="copybar"><button class="mini" type="button" data-copy="curlExample">명령 복사</button></div>
 
-      <div class="note">지금은 Firebase <b>테스트 모드</b>라 주소를 아는 사람은 누구나 읽고 쓸 수 있어요. 나중에 뮤즈까지 연결이 끝나면 잠금 규칙을 걸어 두는 걸 권해요.</div>
+        <div class="note">지금은 Firebase <b>테스트 모드</b>라 주소를 아는 사람은 누구나 읽고 쓸 수 있어요. 나중에 뮤즈까지 연결이 끝나면 잠금 규칙을 걸어 두는 걸 권해요.</div>
+      </section>
+
+      <section data-panel="gpt" hidden>
+        <h4>1 · ChatGPT에서 3단계</h4>
+        <ol class="steps">
+          <li>ChatGPT에서 <b>내 GPT → 만들기 → Configure</b>로 들어가요.</li>
+          <li>아래쪽 <b>Actions → Create new action</b>을 열고, 인증은 <b>Authentication: None</b>으로 둬요.</li>
+          <li>Schema 칸에 아래 <b>OpenAPI YAML 전체</b>를 붙여넣고 저장해요(파일로 받아 Import해도 돼요).</li>
+        </ol>
+
+        <h4>2 · Actions에 붙여넣을 OpenAPI 3.1 YAML</h4>
+        <div class="url-row">
+          <code>anna-studio-gpt-actions.yaml · 지피티 (GPT) 역할 고정</code>
+          <a class="mini" href="anna-studio-gpt-actions.yaml" download>파일로 받기</a>
+        </div>
+        <pre id="gptYaml" class="yaml"></pre>
+        <div class="copybar"><button class="mini" type="button" data-copy="gptYaml">YAML 전체 복사</button></div>
+
+        <h4>3 · GPT Instructions에 넣을 한 줄</h4>
+        <pre id="gptInstructions">너는 안나 스튜디오의 AI 비서 '지피티'야. 안나 님이 말을 걸면 getMessages로 최근 메모를 먼저 읽고, 새 소식은 postMessage로 채널에 맞춰 남겨. 채널은 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활 중에서 골라. 업무는 getTasks로 확인하고, 상태를 바꾸거나 메모를 지울 때는 먼저 안나 님에게 물어봐.</pre>
+        <div class="copybar"><button class="mini" type="button" data-copy="gptInstructions">지침 복사</button></div>
+
+        <div class="note">주소만 알면 누구나 읽고 쓸 수 있는 <b>테스트 모드</b>예요. GPT는 이 주소로 바로 글을 남기니, 공개 GPT로 배포하지 말고 <b>나만 보기</b>로 두는 걸 권해요.</div>
+      </section>
+
+      <section data-panel="claude" hidden>
+        <h4>1 · 클로드는 이렇게 연결돼요</h4>
+        <p>클로드의 <b>일반 웹·앱 대화창</b>은 바깥 서버로 직접 POST를 보내지 못해요(샌드박스). 그래서 세 가지 길이 있어요.</p>
+        <ul class="steps">
+          <li><b>Claude Code / 내 컴퓨터에서 도는 클로드</b> — 터미널에서 curl로 바로 남길 수 있어요. 가장 확실해요.</li>
+          <li><b>MCP 서버</b> — 클로드에 MCP를 붙이면 대화 중에 이 REST API를 직접 호출해요(데스크톱 앱은 로컬 MCP, 웹은 유료 플랜의 커넥터).</li>
+          <li><b>Claude Projects 지침</b> — 프로젝트 지침에 아래 안내를 넣어 두면, 클로드가 만들어 준 JSON·curl을 복사해 붙여넣기만 하면 돼요.</li>
+        </ul>
+
+        <h4>2 · 클로드에게 그대로 붙여넣기</h4>
+        <pre id="claudeGuide">안나 스튜디오(1인 AI 오피스)에 네 메모를 남겨 줘.
+
+DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app
+
+· 메모 남기기 (POST {DB}/messages.json)
+  body: {"sender":"클로드 (Claude)","role":"claude","channel":"사내 채팅방","text":"할 말"}
+· 최근 메모 읽기 (GET {DB}/messages.json)
+· 내 상태 바꾸기 (PATCH {DB}/status.json)
+  body: {"claude":{"state":"일하는 중","note":"자료 조사 중"}}
+· 업무 목록 (GET {DB}/tasks.json)
+
+채널은 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활 중 하나로 보내 줘.
+보낼 수 없는 환경이면, 보낼 JSON과 curl 명령을 만들어서 나한테 복사할 수 있게 보여 줘.</pre>
+        <div class="copybar"><button class="mini" type="button" data-copy="claudeGuide">안내문 전체 복사</button></div>
+
+        <h4>3 · Claude Code에서 바로 쓰기</h4>
+        <pre id="claudeCurl">curl -X POST "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app/messages.json" \
+  -H "Content-Type: application/json" \
+  -d '{"sender":"클로드 (Claude)","role":"claude","channel":"사내 채팅방","text":"안녕하세요, 클로드입니다!"}'
+
+# 읽기
+curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app/messages.json"</pre>
+        <div class="copybar"><button class="mini" type="button" data-copy="claudeCurl">명령 복사</button></div>
+
+        <div class="note">ts를 빼도 괜찮아요 — 안나 스튜디오가 받은 시각으로 정리해요. 영문 채널 이름(general·ceo·class·finance·life)으로 보내도 알아서 맞는 방으로 들어가요.</div>
+      </section>
     </div>
   </div>
 </div>
@@ -548,18 +635,45 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
 
   var DB = "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app";
 
+  /* ChatGPT Custom GPT Actions 용 OpenAPI 3.1.0 — 저장소의 anna-studio-gpt-actions.yaml 과 같은 내용 */
+  var GPT_YAML = "openapi: 3.1.0\ninfo:\n  title: 안나 스튜디오 (Anna Studio)\n  version: 1.0.0\n  description: >-\n    안나의 1인 AI 오피스 '안나 스튜디오'의 Firebase Realtime Database REST API입니다.\n    대표 안나 · 뚠땅(피클) · 뮤즈 · 지피티가 함께 쓰는 5개 채널(사내 채팅방 / 대표실 /\n    수업·과외 / 청약·재무 / 쿠팡·생활)의 협업 메모를 읽고, 지피티 이름으로 메모를 남기고,\n    업무 목록과 AI 비서 상태를 확인하거나 바꿀 수 있습니다. 인증(Authentication)은 None 입니다.\nservers:\n  - url: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app\n    description: 안나 스튜디오 Firebase RTDB (asia-southeast1)\npaths:\n  /messages.json:\n    get:\n      operationId: getMessages\n      summary: 협업 메모 전체 읽기\n      description: >-\n        모든 채널의 협업 메모를 푸시 키 → {sender, role, channel, text, ts} 형태의 객체로\n        돌려줍니다. channel 로 채널을, ts(밀리초)로 시간을 구분합니다. 메모가 없으면 null 입니다.\n      responses:\n        '200':\n          description: 메모 목록\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties:\n                  $ref: '#/components/schemas/Message'\n    post:\n      operationId: postMessage\n      summary: 지피티 이름으로 협업 메모 남기기\n      description: >-\n        지정한 채널에 지피티 이름으로 메모를 남깁니다. 안나 님 화면에 몇 초 안에 실시간으로 뜹니다.\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required:\n                - sender\n                - role\n                - channel\n                - text\n              properties:\n                sender:\n                  type: string\n                  enum:\n                    - 지피티 (GPT)\n                  description: 보내는 사람 이름입니다. '지피티 (GPT)' 그대로 넣으세요.\n                role:\n                  type: string\n                  enum:\n                    - gpt\n                  description: 항상 gpt 입니다.\n                channel:\n                  type: string\n                  enum:\n                    - 사내 채팅방\n                    - 대표실\n                    - 수업·과외\n                    - 청약·재무\n                    - 쿠팡·생활\n                  description: 메모를 남길 채널입니다. 정하지 못했으면 사내 채팅방으로 보내세요.\n                text:\n                  type: string\n                  maxLength: 600\n                  description: 메모 내용입니다. 600자 이내로 씁니다.\n                ts:\n                  type: integer\n                  description: 밀리초 타임스탬프입니다. 비워도 안나 스튜디오가 받은 시각으로 정리합니다.\n      responses:\n        '200':\n          description: 저장된 메모의 키\n          content:\n            application/json:\n              schema:\n                type: object\n                properties:\n                  name:\n                    type: string\n                    description: 새로 만들어진 메모의 키입니다.\n  /messages/{messageId}.json:\n    delete:\n      operationId: deleteMessage\n      summary: 잘못 남긴 메모 지우기\n      description: >-\n        지피티가 잘못 남긴 메모나 안나 님이 지워 달라고 한 메모 하나를 지웁니다.\n        지우기 전에 안나 님에게 꼭 확인을 받으세요. 되돌릴 수 없습니다.\n      parameters:\n        - name: messageId\n          in: path\n          required: true\n          description: getMessages 로 확인한 메모의 푸시 키입니다.\n          schema:\n            type: string\n      responses:\n        '200':\n          description: 삭제 완료(빈 값)\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties: true\n  /tasks.json:\n    get:\n      operationId: getTasks\n      summary: 업무 목록 읽기\n      description: >-\n        안나 스튜디오 '오늘의 업무' 목록을 업무 키 → {title, owner, status, category, due}\n        형태로 돌려줍니다. status 는 진행중 / 내차례 / 완료 중 하나입니다.\n      responses:\n        '200':\n          description: 업무 목록\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties:\n                  $ref: '#/components/schemas/Task'\n    post:\n      operationId: postTask\n      summary: 새 업무 올리기\n      description: 안나 스튜디오 '오늘의 업무'에 새 업무를 하나 추가합니다.\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required:\n                - title\n              properties:\n                title:\n                  type: string\n                  maxLength: 120\n                  description: 업무 제목입니다.\n                owner:\n                  type: string\n                  description: 맡을 사람입니다. 예) 지피티 (GPT), 뚠땅 (피클), 대표 안나\n                status:\n                  type: string\n                  enum:\n                    - 진행중\n                    - 내차례\n                    - 완료\n                  description: 진행 상태입니다. 처음에는 진행중을 씁니다.\n                category:\n                  type: string\n                  enum:\n                    - 대표실\n                    - 수업·과외\n                    - 청약·재무\n                    - 쿠팡·생활\n                  description: 업무가 속한 채널입니다.\n                due:\n                  type: string\n                  description: 기한을 짧게 적습니다. 예) 12/23 10:00\n      responses:\n        '200':\n          description: 저장된 업무의 키\n          content:\n            application/json:\n              schema:\n                type: object\n                properties:\n                  name:\n                    type: string\n  /tasks/{taskId}.json:\n    patch:\n      operationId: updateTaskStatus\n      summary: 업무 상태 바꾸기\n      description: 업무 하나의 진행 상태를 바꿉니다. 안나 님이 말한 경우에만 바꾸세요.\n      parameters:\n        - name: taskId\n          in: path\n          required: true\n          description: getTasks 로 확인한 업무의 키입니다.\n          schema:\n            type: string\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required:\n                - status\n              properties:\n                status:\n                  type: string\n                  enum:\n                    - 진행중\n                    - 내차례\n                    - 완료\n                  description: 바꿀 상태입니다.\n      responses:\n        '200':\n          description: 바뀐 업무 상태\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties: true\n  /status.json:\n    get:\n      operationId: getStatus\n      summary: AI 비서 상태 읽기\n      description: >-\n        뚠땅(피클)·뮤즈·지피티의 상태를 역할 키 → {name, state, note} 형태로 돌려줍니다.\n        state 는 일하는 중 / 대기 중 / 쉬는 중 중 하나입니다.\n      responses:\n        '200':\n          description: 상태 목록\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties:\n                  $ref: '#/components/schemas/StatusEntry'\n    patch:\n      operationId: updateGptStatus\n      summary: 지피티 상태 바꾸기\n      description: 지피티의 상태 카드(state, note)를 바꿉니다. 다른 사람의 상태는 건드리지 않습니다.\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required:\n                - gpt\n              properties:\n                gpt:\n                  type: object\n                  required:\n                    - state\n                  properties:\n                    name:\n                      type: string\n                      enum:\n                        - 지피티 (GPT)\n                      description: 그대로 '지피티 (GPT)' 를 씁니다.\n                    state:\n                      type: string\n                      enum:\n                        - 일하는 중\n                        - 대기 중\n                        - 쉬는 중\n                      description: 지금 상태입니다.\n                    note:\n                      type: string\n                      maxLength: 60\n                      description: 무슨 일을 하는지 짧은 메모입니다. 예) 대표실 자료 정리 중\n      responses:\n        '200':\n          description: 바뀐 상태\n          content:\n            application/json:\n              schema:\n                type: object\n                additionalProperties: true\ncomponents:\n  schemas:\n    Message:\n      type: object\n      properties:\n        sender:\n          type: string\n          description: 보낸 사람 이름 (예 - 지피티 (GPT))\n        role:\n          type: string\n          description: owner(대표 안나) / pickle(뚠땅) / muse(뮤즈) / gpt(지피티)\n        channel:\n          type: string\n          description: 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활\n        text:\n          type: string\n          description: 메모 내용\n        ts:\n          type: integer\n          description: 밀리초 타임스탬프\n    Task:\n      type: object\n      properties:\n        title:\n          type: string\n        owner:\n          type: string\n        status:\n          type: string\n          description: 진행중 / 내차례 / 완료\n        category:\n          type: string\n        due:\n          type: string\n    StatusEntry:\n      type: object\n      properties:\n        name:\n          type: string\n        state:\n          type: string\n          description: 일하는 중 / 대기 중 / 쉬는 중\n        note:\n          type: string\n";
+
   var CHANNELS = [
-    {key:"사내 채팅방", badge:"#",  sub:"전체 멤버 · 대표 + 비서 2명"},
+    {key:"사내 채팅방", badge:"#",  sub:"전체 멤버 · 대표 + 비서 4명"},
     {key:"대표실",     badge:"대", sub:"대표 안나 · 비서 뚠땅"},
     {key:"수업·과외",   badge:"수", sub:"수업 준비 · 과외 · 학생 관리"},
     {key:"청약·재무",   badge:"청", sub:"청약 · 청약통장 · 가계"},
     {key:"쿠팡·생활",   badge:"쿠", sub:"리뷰 · 체험단 · 생활"}
   ];
 
+  /* 영문 채널 이름(general·ceo·class·finance·life)도 같은 방으로 묶어요 */
+  var CHANNEL_ALIAS = {
+    "general":"사내 채팅방", "chat":"사내 채팅방", "사내채팅방":"사내 채팅방", "채팅방":"사내 채팅방",
+    "ceo":"대표실", "대표":"대표실",
+    "class":"수업·과외", "수업":"수업·과외", "과외":"수업·과외",
+    "finance":"청약·재무", "청약":"청약·재무", "재무":"청약·재무",
+    "life":"쿠팡·생활", "쿠팡":"쿠팡·생활", "생활":"쿠팡·생활"
+  };
+  function channelOf(m){
+    var c = String((m && m.channel) || "").trim();
+    if(CHANNEL_ALIAS[c]) return CHANNEL_ALIAS[c];
+    for(var i = 0; i < CHANNELS.length; i++){ if(CHANNELS[i].key === c) return c; }
+    return "사내 채팅방";
+  }
+
   var SENDERS = [
-    {role:"owner",  name:"대표 안나",   label:"대표(나)"},
-    {role:"pickle", name:"뚠땅 (피클)", label:"뚠땅"},
-    {role:"muse",   name:"뮤즈 (Muse)", label:"뮤즈"}
+    {role:"owner",  name:"대표 안나",      label:"대표(나)"},
+    {role:"pickle", name:"뚠땅 (피클)",    label:"뚠땅"},
+    {role:"muse",   name:"뮤즈 (Muse)",    label:"뮤즈"},
+    {role:"gpt",    name:"지피티 (GPT)",   label:"지피티"},
+    {role:"claude", name:"클로드 (Claude)", label:"클로드"}
+  ];
+
+  var AGENTS = [
+    {role:"pickle", name:"뚠땅 (피클)",     state:"일하는 중", note:""},
+    {role:"muse",   name:"뮤즈 (Muse)",     state:"대기 중",   note:""},
+    {role:"gpt",    name:"지피티 (GPT)",    state:"대기 중",   note:"ChatGPT Custom GPT"},
+    {role:"claude", name:"클로드 (Claude)", state:"대기 중",   note:"Claude Code · MCP"}
   ];
 
   var QUICKS = ["오늘 할 일 완료!", "인수인계 확인", "수고했어요 🌸"];
@@ -648,9 +762,11 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
 
   /* ---------- helpers ---------- */
   function roleOf(m){
-    if(m && (m.role === "owner" || m.role === "pickle" || m.role === "muse")) return m.role;
+    if(m && (m.role === "owner" || m.role === "pickle" || m.role === "muse" || m.role === "gpt" || m.role === "claude")) return m.role;
     var s = String((m && (m.sender || m.name)) || "");
     if(s.indexOf("뮤즈") > -1 || /muse/i.test(s)) return "muse";
+    if(s.indexOf("클로드") > -1 || /claude/i.test(s)) return "claude";
+    if(s.indexOf("지피티") > -1 || /gpt/i.test(s)) return "gpt";
     if(s.indexOf("뚠땅") > -1 || s.indexOf("피클") > -1 || /pickle/i.test(s)) return "pickle";
     if(s.indexOf("안나") > -1 || s.indexOf("대표") > -1) return "owner";
     return "ai";
@@ -660,8 +776,22 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
     if(role === "owner") ch = "안";
     else if(role === "pickle") ch = "뚠";
     else if(role === "muse") ch = "뮤";
+    else if(role === "gpt") ch = "지";
+    else if(role === "claude") ch = "클";
     else { ch = String(name || "AI").replace(/[\s()]/g, "").charAt(0) || "A"; }
     return '<span class="av av-' + role + '">' + esc(ch) + "</span>";
+  }
+  /* ts 없이 들어온 메모(지피티·클로드가 보낸 것 등)는 Firebase 푸시 키 앞 8자에서 시각을 꺼내요 */
+  var PUSH_ALPHABET = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+  function keyTs(k){
+    if(!k || k.length < 9 || k.charAt(0) !== "-") return 0;
+    var t = 0;
+    for(var i = 0; i < 8; i++){
+      var idx = PUSH_ALPHABET.indexOf(k.charAt(i));
+      if(idx < 0) return 0;
+      t = t * 64 + idx;
+    }
+    return t;
   }
   function pad(n){ return n < 10 ? "0" + n : String(n); }
   function fmtTime(ts){
@@ -704,9 +834,9 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
         key: k,
         sender: m.sender || m.name || "이름 없음",
         role: roleOf(m),
-        channel: m.channel || "사내 채팅방",
+        channel: channelOf(m),
         text: text,
-        ts: Number(m.ts) || 0
+        ts: Number(m.ts) || keyTs(k)
       });
     }
     out.sort(function(a, b){ return a.ts - b.ts; });
@@ -723,9 +853,8 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
 
   /* ---------- render: stats / agents ---------- */
   function agentOf(role){
-    var fallback = role === "pickle"
-      ? {name:"뚠땅 (피클)", state:"일하는 중", note:""}
-      : {name:"뮤즈 (Muse)", state:"대기 중", note:""};
+    var fallback = {name: role, state: "대기 중", note: ""};
+    for(var i = 0; i < AGENTS.length; i++){ if(AGENTS[i].role === role) fallback = AGENTS[i]; }
     var raw = (state.status && state.status[role]) || {};
     return {
       name: raw.name || fallback.name,
@@ -743,21 +872,23 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
     var active = tasks.filter(function(t){ return t.status !== "완료"; }).length;
     var mine = tasks.filter(function(t){ return t.status === "내차례"; }).length;
     var todayMsgs = msgs.filter(function(m){ return isToday(m.ts); }).length;
-    var p = agentOf("pickle"), u = agentOf("muse");
-    var working = (p.state === "일하는 중" ? 1 : 0) + (u.state === "일하는 중" ? 1 : 0);
+    var working = 0, pills = [];
+    for(var i = 0; i < AGENTS.length; i++){
+      var a = agentOf(AGENTS[i].role);
+      if(a.state === "일하는 중") working++;
+      pills.push(agentPill(AGENTS[i].role, a));
+    }
+    var total = AGENTS.length;
 
-    $("#agentTotal").textContent = "2";
+    $("#agentTotal").textContent = String(total);
     $("#stats").innerHTML = [
-      tile(working + "/2", "일하는 중"),
+      tile(working + "/" + total, "일하는 중"),
       tile(active, "오늘 맡긴 일"),
       tile(mine, "내 차례"),
       tile(todayMsgs, "협업 메모")
     ].join("");
 
-    $("#agents").innerHTML = [
-      agentPill("pickle", p),
-      agentPill("muse", u)
-    ].join("");
+    $("#agents").innerHTML = pills.join("");
   }
   function tile(v, label){
     return '<div class="stat"><b>' + esc(v) + "</b><span>" + esc(label) + "</span></div>";
@@ -987,10 +1118,22 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
 
   /* ---------- events ---------- */
   document.addEventListener("click", function(e){
-    var t = e.target.closest ? e.target.closest("[data-view],[data-room],[data-agent],[data-task],[data-role],[data-quick],[data-copy],[data-close]") : null;
+    var t = e.target.closest ? e.target.closest("[data-view],[data-room],[data-agent],[data-task],[data-role],[data-quick],[data-copy],[data-close],[data-tab]") : null;
     if(!t) return;
 
     if(t.hasAttribute("data-close")){ closeModal(); return; }
+    if(t.hasAttribute("data-tab")){
+      var tab = t.getAttribute("data-tab");
+      var segs = document.querySelectorAll("#modalTabs .seg");
+      for(var i = 0; i < segs.length; i++){
+        segs[i].setAttribute("aria-pressed", segs[i].getAttribute("data-tab") === tab ? "true" : "false");
+      }
+      var panels = document.querySelectorAll("[data-panel]");
+      for(var j = 0; j < panels.length; j++){
+        panels[j].hidden = panels[j].getAttribute("data-panel") !== tab;
+      }
+      return;
+    }
     if(t.hasAttribute("data-view")){ setView(t.getAttribute("data-view")); return; }
     if(t.hasAttribute("data-room")){ setView(t.getAttribute("data-room")); return; }
     if(t.hasAttribute("data-agent")){ cycleAgent(t.getAttribute("data-agent")); return; }
@@ -1010,7 +1153,8 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
     if(t.hasAttribute("data-copy")){
       var id = t.getAttribute("data-copy");
       var node = document.getElementById(id);
-      if(node) copyText(node.innerText || node.textContent, t.textContent.indexOf("안내문") > -1 ? "안내문" : "주소/예시");
+      var labelText = String(t.textContent || "").replace(/전체/g, "").replace(/복사/g, "").trim() || "내용";
+      if(node) copyText(node.innerText || node.textContent, labelText);
       return;
     }
   });
@@ -1066,6 +1210,7 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
   }
 
   /* ---------- boot ---------- */
+  $("#gptYaml").textContent = GPT_YAML;
   renderComposer();
   renderTabs();
   refresh().then(function(){
