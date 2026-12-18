@@ -110,7 +110,7 @@
     backdrop-filter:blur(18px) saturate(140%);
     -webkit-backdrop-filter:blur(18px) saturate(140%);
   }
-  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .card-head h2{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:#413353}
   .card-head h2 b{color:var(--violet-deep);font-weight:800}
   .card-head .hint{font-size:11px;color:var(--ink-mute);white-space:nowrap}
@@ -421,6 +421,69 @@
   }
   .toast[hidden]{display:none}
 
+  /* ---------- lock screen ---------- */
+  .card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .lock{
+    position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:22px 18px;
+    background:
+      radial-gradient(700px 520px at 12% -8%, #e7d9ff 0%, rgba(231,217,255,0) 62%),
+      radial-gradient(620px 460px at 96% 4%, #ffd8ee 0%, rgba(255,216,238,0) 58%),
+      radial-gradient(620px 520px at 82% 96%, #d8f6ee 0%, rgba(216,246,238,0) 60%),
+      linear-gradient(180deg,#faf6ff 0%,#fdf6fa 48%,#f6fbf9 100%);
+    overflow-y:auto;
+  }
+  .lock[hidden]{display:none}
+  .lock-card{
+    width:100%;max-width:390px;padding:30px 24px 24px;border-radius:28px;text-align:center;
+    background:linear-gradient(150deg, rgba(240,229,255,.94) 0%, rgba(255,236,246,.92) 52%, rgba(233,249,244,.9) 100%);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 26px 60px -26px rgba(124,58,237,.45), inset 0 1px 0 rgba(255,255,255,.95);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    animation:pop .28s ease both;
+  }
+  .lock-logo{
+    width:62px;height:62px;margin:0 auto 12px;border-radius:19px;display:grid;place-items:center;
+    font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em;
+    background:linear-gradient(140deg,#b79cf7,#f7a8d3);
+    box-shadow:0 10px 22px -10px rgba(139,92,246,.8), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .lock-card .eyebrow{margin:0 0 4px}
+  .lock-card h2{
+    margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.2;
+    background:linear-gradient(100deg,#5b3fa8,#a855b8 60%,#e26aa8);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lock-sub{margin:10px 0 20px;font-size:12.5px;color:var(--ink-soft);word-break:keep-all}
+  .lock-label{
+    display:block;margin:0 0 6px 4px;text-align:left;font-size:11px;font-weight:800;
+    letter-spacing:.04em;color:#7a6a94;
+  }
+  .lock-card input{
+    width:100%;padding:13px 16px;border-radius:15px;font-size:14px;letter-spacing:.01em;
+    background:rgba(255,255,255,.92);border:1px solid rgba(167,139,250,.28);outline:none;
+    transition:border-color .16s ease, box-shadow .16s ease;
+  }
+  .lock-card input::placeholder{color:#b7abcb;font-size:12.5px;letter-spacing:-.01em}
+  .lock-card input:focus{border-color:rgba(167,139,250,.65);box-shadow:0 0 0 4px rgba(167,139,250,.16)}
+  .lock-error{
+    margin:8px 2px 0;padding:8px 11px;border-radius:11px;text-align:left;
+    font-size:11.5px;font-weight:600;line-height:1.5;color:#b03a6a;
+    background:rgba(244,114,182,.14);border:1px solid rgba(244,114,182,.3);
+    word-break:keep-all;
+  }
+  .lock-error[hidden]{display:none}
+  .lock-btn{
+    width:100%;margin-top:14px;padding:13px 18px;border-radius:999px;
+    font-size:13.5px;font-weight:800;color:#fff;letter-spacing:-.01em;
+    background:linear-gradient(120deg,#a78bfa,#e879b9);
+    box-shadow:0 12px 24px -12px rgba(168,85,247,1);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .lock-btn:active{transform:scale(.98)}
+  .lock-foot{margin:16px 0 0;font-size:10.5px;color:#a99dc0;letter-spacing:-.01em}
+  .app[hidden]{display:none}
+
   @media (min-width:620px){
     .app{padding:30px 20px 54px}
     .hero{padding:26px 26px 22px}
@@ -442,7 +505,20 @@
 </style>
 </head>
 <body>
-<main class="app">
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <div class="lock-logo" aria-hidden="true">안</div>
+    <p class="eyebrow">Anna Studio</p>
+    <h2 id="lockTitle">안나 스튜디오</h2>
+    <p class="lock-sub">🔒 비밀 키를 입력하면 스튜디오에 입장할 수 있어요.</p>
+    <label class="lock-label" for="lockKey">비밀 키</label>
+    <input id="lockKey" type="password" name="room-key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="비밀 키를 입력해 주세요" aria-describedby="lockError">
+    <p class="lock-error" id="lockError" role="alert" hidden></p>
+    <button class="lock-btn" id="lockSubmit" type="submit">입장하기</button>
+    <p class="lock-foot">안나와 AI 비서들만 아는 비밀 키예요 · ANNA STUDIO</p>
+  </form>
+</div>
+<main class="app" id="app" hidden>
 
   <header class="hero">
     <div class="hero-row">
@@ -463,7 +539,10 @@
   <section class="card">
     <div class="card-head">
       <h2>AI 비서 <b id="agentTotal">3</b>명이 사무실에 있어요</h2>
-      <button class="btn-ghost" id="connectBtn" type="button">🔗 AI 연동</button>
+      <div class="card-actions">
+        <button class="btn-ghost" id="connectBtn" type="button">🔗 AI 연동</button>
+        <button class="btn-ghost" id="lockNowBtn" type="button">🔒 잠금</button>
+      </div>
     </div>
     <div class="stats" id="stats"></div>
     <div class="agents" id="agents"></div>
@@ -532,33 +611,19 @@
       <section data-panel="muse">
         <h4>1 · 데이터베이스 주소</h4>
         <div class="url-row">
-          <code id="dburl">https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app</code>
+          <code id="dburl">입장 후 확인할 수 있어요</code>
           <button class="mini" type="button" data-copy="dburl">복사</button>
         </div>
 
         <h4>2 · 뮤즈에게 그대로 붙여넣기</h4>
-        <pre id="museGuide">안나 스튜디오(1인 AI 오피스)에 네 메모를 남겨 줘.
-
-DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app
-
-· 메모 남기기 (POST {DB}/messages.json)
-  body: {"sender":"뮤즈 (Muse)","role":"muse","channel":"사내 채팅방","text":"할 말","ts":현재 밀리초}
-· 최근 메모 읽기 (GET {DB}/messages.json)
-· 내 상태 바꾸기 (PATCH {DB}/status.json)
-  body: {"muse":{"state":"일하는 중","note":"자료 조사 중"}}
-· 업무 목록 (GET {DB}/tasks.json)
-
-채널은 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활 중 하나로 보내 줘.
-쓸 때마다 바로 화면에 떠서 안나 님이 실시간으로 볼 수 있어.</pre>
+        <pre id="museGuide"></pre>
         <div class="copybar"><button class="mini" type="button" data-copy="museGuide">안내문 전체 복사</button></div>
 
         <h4>3 · curl 예시</h4>
-        <pre id="curlExample">curl -X POST "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app/messages.json" \
-  -H "Content-Type: application/json" \
-  -d '{"sender":"뮤즈 (Muse)","role":"muse","channel":"사내 채팅방","text":"안녕하세요, 뮤즈입니다!","ts":1765980000000}'</pre>
+        <pre id="curlExample"></pre>
         <div class="copybar"><button class="mini" type="button" data-copy="curlExample">명령 복사</button></div>
 
-        <div class="note">지금은 Firebase <b>테스트 모드</b>라 주소를 아는 사람은 누구나 읽고 쓸 수 있어요. 나중에 뮤즈까지 연결이 끝나면 잠금 규칙을 걸어 두는 걸 권해요.</div>
+        <div class="note">이 스튜디오는 <b>비밀 키</b>로 잠겨 있고, 위 주소에는 지금 입장한 방의 비밀 키가 들어 있어요. 안내문은 꼭 필요한 AI에게만 주고, 외부에 공개하지 마세요.</div>
       </section>
 
       <section data-panel="claude" hidden>
@@ -571,28 +636,11 @@ DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedataba
         </ul>
 
         <h4>2 · 클로드에게 그대로 붙여넣기</h4>
-        <pre id="claudeGuide">안나 스튜디오(1인 AI 오피스)에 네 메모를 남겨 줘.
-
-DB 주소: https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app
-
-· 메모 남기기 (POST {DB}/messages.json)
-  body: {"sender":"클로드 (Claude)","role":"claude","channel":"사내 채팅방","text":"할 말"}
-· 최근 메모 읽기 (GET {DB}/messages.json)
-· 내 상태 바꾸기 (PATCH {DB}/status.json)
-  body: {"claude":{"state":"일하는 중","note":"자료 조사 중"}}
-· 업무 목록 (GET {DB}/tasks.json)
-
-채널은 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활 중 하나로 보내 줘.
-보낼 수 없는 환경이면, 보낼 JSON과 curl 명령을 만들어서 나한테 복사할 수 있게 보여 줘.</pre>
+        <pre id="claudeGuide"></pre>
         <div class="copybar"><button class="mini" type="button" data-copy="claudeGuide">안내문 전체 복사</button></div>
 
         <h4>3 · Claude Code에서 바로 쓰기</h4>
-        <pre id="claudeCurl">curl -X POST "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app/messages.json" \
-  -H "Content-Type: application/json" \
-  -d '{"sender":"클로드 (Claude)","role":"claude","channel":"사내 채팅방","text":"안녕하세요, 클로드입니다!"}'
-
-# 읽기
-curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app/messages.json"</pre>
+        <pre id="claudeCurl"></pre>
         <div class="copybar"><button class="mini" type="button" data-copy="claudeCurl">명령 복사</button></div>
 
         <div class="note">ts를 빼도 괜찮아요 — 안나 스튜디오가 받은 시각으로 정리해요. 영문 채널 이름(general·ceo·class·finance·life)으로 보내도 알아서 맞는 방으로 들어가요.</div>
@@ -608,6 +656,12 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
   "use strict";
 
   var DB = "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+  var ROOM_STORAGE_KEY = "anna_studio_room_key";
+  var roomKey = "";
+  var unlocked = false;
+  var pollTimer = null;
+  var es = null;
 
   var CHANNELS = [
     {key:"사내 채팅방", badge:"#",  sub:"전체 멤버 · 대표 + 비서 3명"},
@@ -668,19 +722,26 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
   }
 
   /* ---------- data ---------- */
+  /* 모든 데이터는 비밀 방(/rooms/<roomKey>/) 아래에만 있어요. roomKey는 입장 후에만 채워집니다. */
+  function roomUrl(suffix){
+    if(!roomKey) throw new Error("locked");
+    return DB + "/rooms/" + encodeURIComponent(roomKey) + suffix;
+  }
   function getJSON(path){
-    return fetch(DB + path + ".json", {cache:"no-store"}).then(function(r){
-      if(!r.ok) throw new Error("HTTP " + r.status);
+    if(!roomKey) return Promise.reject(new Error("locked"));
+    return fetch(roomUrl(path + ".json"), {cache:"no-store"}).then(function(r){
+      if(!r.ok){ var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
       return r.json();
     });
   }
   function sendJSON(path, method, body){
-    return fetch(DB + path + ".json", {
+    if(!roomKey) return Promise.reject(new Error("locked"));
+    return fetch(roomUrl(path + ".json"), {
       method: method,
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify(body)
     }).then(function(r){
-      if(!r.ok) throw new Error("HTTP " + r.status);
+      if(!r.ok){ var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
       return r.json();
     });
   }
@@ -712,10 +773,12 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
     return stable([state.messages || {}, state.status || {}, state.tasks || {}]);
   }
   function refresh(){
+    if(!roomKey || !unlocked) return Promise.resolve();
     if(refreshing) return Promise.resolve();
     refreshing = true;
     return Promise.all([getJSON("/messages"), getJSON("/status"), getJSON("/tasks")])
       .then(function(res){
+        if(!unlocked) return;
         var sig = stable([res[0] || {}, res[1] || {}, res[2] || {}]);
         setOnline(true);
         if(sig === lastSig) return;   /* nothing new — leave the screen untouched */
@@ -725,7 +788,13 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
         state.tasks = res[2] || {};
         renderAll();
       })
-      .catch(function(){ setOnline(false); })
+      .catch(function(err){
+        if(err && (err.status === 401 || err.status === 403)){
+          lockStudio("저장된 비밀 키가 더 이상 통하지 않아요. 다시 입력해 주세요.");
+          return;
+        }
+        setOnline(false);
+      })
       .then(function(){ refreshing = false; });
   }
 
@@ -1059,8 +1128,52 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
   }
 
   /* ---------- modal ---------- */
-  function openModal(){ $("#modal").hidden = false; document.body.style.overflow = "hidden"; }
-  function closeModal(){ $("#modal").hidden = true; document.body.style.overflow = ""; }
+  function updateModalTexts(){
+    if(!roomKey) return;
+    var room = DB + "/rooms/" + encodeURIComponent(roomKey);
+    $("#dburl").textContent = room;
+
+    $("#museGuide").textContent =
+      "안나 스튜디오(1인 AI 오피스)에 네 메모를 남겨 줘.\n\n" +
+      "DB 주소: " + room + "\n\n" +
+      "· 메모 남기기 (POST " + room + "/messages.json)\n" +
+      '  body: {"sender":"뮤즈 (Muse)","role":"muse","channel":"사내 채팅방","text":"할 말","ts":현재 밀리초}\n' +
+      "· 최근 메모 읽기 (GET " + room + "/messages.json)\n" +
+      "· 내 상태 바꾸기 (PATCH " + room + "/status.json)\n" +
+      '  body: {"muse":{"state":"일하는 중","note":"자료 조사 중"}}\n' +
+      "· 업무 목록 (GET " + room + "/tasks.json)\n\n" +
+      "채널은 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활 중 하나로 보내 줘.\n" +
+      "쓸 때마다 바로 화면에 떠서 안나 님이 실시간으로 볼 수 있어.";
+
+    $("#curlExample").textContent =
+      'curl -X POST "' + room + '/messages.json" \\\n' +
+      '  -H "Content-Type: application/json" \\\n' +
+      "  -d '{\"sender\":\"뮤즈 (Muse)\",\"role\":\"muse\",\"channel\":\"사내 채팅방\",\"text\":\"안녕하세요, 뮤즈입니다!\",\"ts\":1765980000000}'";
+
+    $("#claudeGuide").textContent =
+      "안나 스튜디오(1인 AI 오피스)에 네 메모를 남겨 줘.\n\n" +
+      "DB 주소: " + room + "\n\n" +
+      "· 메모 남기기 (POST " + room + "/messages.json)\n" +
+      '  body: {"sender":"클로드 (Claude)","role":"claude","channel":"사내 채팅방","text":"할 말"}\n' +
+      "· 최근 메모 읽기 (GET " + room + "/messages.json)\n" +
+      "· 내 상태 바꾸기 (PATCH " + room + "/status.json)\n" +
+      '  body: {"claude":{"state":"일하는 중","note":"자료 조사 중"}}\n' +
+      "· 업무 목록 (GET " + room + "/tasks.json)\n\n" +
+      "채널은 사내 채팅방 / 대표실 / 수업·과외 / 청약·재무 / 쿠팡·생활 중 하나로 보내 줘.\n" +
+      "보낼 수 없는 환경이면, 보낼 JSON과 curl 명령을 만들어서 나한테 복사할 수 있게 보여 줘.";
+
+    $("#claudeCurl").textContent =
+      'curl -X POST "' + room + '/messages.json" \\\n' +
+      '  -H "Content-Type: application/json" \\\n' +
+      "  -d '{\"sender\":\"클로드 (Claude)\",\"role\":\"claude\",\"channel\":\"사내 채팅방\",\"text\":\"안녕하세요, 클로드입니다!\"}'\n\n" +
+      "# 읽기\n" +
+      'curl "' + room + '/messages.json"';
+  }
+  function openModal(){ updateModalTexts(); $("#modal").hidden = false; document.body.style.overflow = "hidden"; }
+  function closeModal(){
+    $("#modal").hidden = true;
+    if($("#lockScreen").hidden) document.body.style.overflow = "";
+  }
 
   function copyText(text, label){
     var done = function(){ toast((label || "내용") + " 복사했어요"); };
@@ -1142,9 +1255,9 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
 
   /* ---------- live ---------- */
   function startStream(){
-    if(typeof EventSource === "undefined") return;
-    var es;
-    try{ es = new EventSource(DB + "/messages.json"); }catch(err){ return; }
+    if(typeof EventSource === "undefined" || !roomKey) return;
+    if(es){ try{ es.close(); }catch(err){} es = null; }
+    try{ es = new EventSource(roomUrl("/messages.json")); }catch(err){ es = null; return; }
     es.addEventListener("put", function(ev){
       try{
         var d = JSON.parse(ev.data);
@@ -1172,24 +1285,139 @@ curl "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.ap
   }
 
   function tick(){
-    if(document.hidden) return;
+    if(document.hidden || !roomKey || !unlocked) return;
     refresh();
+  }
+
+  /* ---------- lock screen ---------- */
+  var checkingKey = false;
+  function showLockError(msg){
+    var el = $("#lockError");
+    el.textContent = msg || "";
+    el.hidden = !msg;
+  }
+  function showLock(msg){
+    $("#app").hidden = true;
+    $("#lockScreen").hidden = false;
+    document.body.style.overflow = "hidden";
+    showLockError(msg || "");
+    var input = $("#lockKey");
+    input.value = "";
+    try{ input.focus({preventScroll:true}); }catch(err){}
+  }
+  function enterStudio(){
+    $("#lockScreen").hidden = true;
+    $("#app").hidden = false;
+    document.body.style.overflow = "";
+    unlocked = true;
+    state.online = null;
+    lastSig = "";
+    refreshing = false;
+    updateModalTexts();
+    renderComposer();
+    renderTabs();
+    refresh().then(function(){
+      if(!unlocked) return;
+      if(state.view === "전체 평면도") renderPlan(); else renderChat();
+    });
+    startStream();
+    if(pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(tick, 4000);
+  }
+  function lockStudio(msg){
+    try{ localStorage.removeItem(ROOM_STORAGE_KEY); }catch(err){}
+    roomKey = "";
+    unlocked = false;
+    if(pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+    if(es){ try{ es.close(); }catch(err){} es = null; }
+    closeModal();
+    state.messages = {};
+    state.status = {};
+    state.tasks = {};
+    state.online = null;
+    lastSig = "";
+    refreshing = false;
+    $("#msgList").innerHTML = "";
+    $("#plan").innerHTML = "";
+    $("#tasks").innerHTML = "";
+    $("#stats").innerHTML = "";
+    $("#agents").innerHTML = "";
+    $("#connState").textContent = "잠금 상태 · 비밀 키를 입력하면 입장할 수 있어요";
+    showLock(msg || "");
+  }
+  function tryUnlock(){
+    if(checkingKey) return;
+    var input = $("#lockKey");
+    var btn = $("#lockSubmit");
+    var key = String(input.value || "").trim();
+    if(!key){ showLockError("비밀 키를 입력해 주세요."); try{ input.focus(); }catch(err){} return; }
+    checkingKey = true;
+    btn.disabled = true;
+    btn.textContent = "확인 중…";
+    showLockError("");
+
+    var base = DB + "/rooms/" + encodeURIComponent(key);
+    function getPart(name){
+      return fetch(base + "/" + name + ".json", {cache:"no-store"}).then(function(r){
+        if(r.status === 401 || r.status === 403){
+          var e1 = new Error("denied"); e1.code = "denied"; throw e1;
+        }
+        if(!r.ok){
+          var e2 = new Error("HTTP " + r.status); e2.code = "http"; throw e2;
+        }
+        return r.json();
+      });
+    }
+    Promise.all([getPart("tasks"), getPart("messages")]).then(function(res){
+      if(res[0] == null && res[1] == null){
+        var e3 = new Error("notfound"); e3.code = "notfound"; throw e3;
+      }
+      try{ localStorage.setItem(ROOM_STORAGE_KEY, key); }catch(err){}
+      roomKey = key;
+      checkingKey = false;
+      btn.disabled = false;
+      btn.textContent = "입장하기";
+      enterStudio();
+    }).catch(function(err){
+      checkingKey = false;
+      btn.disabled = false;
+      btn.textContent = "입장하기";
+      var code = err && err.code;
+      if(code === "denied" || code === "notfound"){
+        showLockError("비밀 키가 올바르지 않아요. 다시 확인해 주세요.");
+      } else {
+        showLockError("지금은 확인할 수 없어요. 연결을 확인하고 다시 시도해 주세요.");
+      }
+      try{ input.select(); }catch(e){}
+    });
   }
 
   /* ---------- boot ---------- */
   if(!SENDERS.filter(function(s){ return s.role === state.sender; }).length) state.sender = "owner";
   renderComposer();
   renderTabs();
-  refresh().then(function(){
-    if(state.view === "전체 평면도") renderPlan(); else renderChat();
+
+  $("#lockForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    tryUnlock();
   });
-  startStream();
-  setInterval(tick, 4000);
+  $("#lockNowBtn").addEventListener("click", function(){ lockStudio(""); });
+
   document.addEventListener("visibilitychange", function(){
-    if(!document.hidden) refresh();
+    if(!document.hidden && roomKey && unlocked) refresh();
   });
 
-  window.annaStudio = {refresh: refresh, state: state};
+  /* 저장된 비밀 키가 있을 때만 바로 입장, 없으면 잠금화면에서 데이터를 전혀 불러오지 않아요 */
+  var savedKey = "";
+  try{ savedKey = localStorage.getItem(ROOM_STORAGE_KEY) || ""; }catch(err){}
+  if(savedKey){
+    roomKey = savedKey;
+    enterStudio();
+  } else {
+    showLock("");
+  }
+
+  window.annaStudio = {refresh: refresh, state: state, lock: lockStudio, unlock: function(k){ $("#lockKey").value = k || ""; tryUnlock(); }};
 })();
 </script>
 </body>

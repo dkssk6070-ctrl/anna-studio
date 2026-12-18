@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
-"""Seed 안나 스튜디오 Firebase RTDB — only writes when a node is empty."""
-import json, time, urllib.request
+"""Seed 안나 스튜디오 Firebase RTDB — only writes when a node is empty.
+
+The room key is NOT stored in this repository. Pass it through the
+ANNA_STUDIO_ROOM_KEY environment variable:
+
+    ANNA_STUDIO_ROOM_KEY=... python3 seed_firebase.py
+"""
+import json, os, sys, time, urllib.parse, urllib.request
 
 DB = "https://anna-studio-121ee-default-rtdb.asia-southeast1.firebasedatabase.app"
+ROOM_KEY = os.environ.get("ANNA_STUDIO_ROOM_KEY", "").strip()
+if not ROOM_KEY:
+    sys.exit("ANNA_STUDIO_ROOM_KEY environment variable is required")
+ROOM = "/rooms/" + urllib.parse.quote(ROOM_KEY, safe="")
 
 
 def get(path):
@@ -20,7 +30,7 @@ def put(path, value):
 
 now = int(time.time() * 1000)
 
-if get("/messages") is None:
+if get(ROOM + "/messages") is None:
     msgs = {
         "m1700000000001": {
             "sender": "뚠땅 (피클)", "role": "pickle", "channel": "사내 채팅방",
@@ -33,13 +43,13 @@ if get("/messages") is None:
             "ts": now - 5 * 60 * 1000,
         },
     }
-    put("/messages", msgs)
+    put(ROOM + "/messages", msgs)
     print("seeded messages")
 else:
     print("messages already present — skipped")
 
-if get("/status") is None:
-    put("/status", {
+if get(ROOM + "/status") is None:
+    put(ROOM + "/status", {
         "pickle": {"name": "뚠땅 (피클)", "state": "일하는 중", "note": "안나 스튜디오 세팅 중"},
         "muse": {"name": "뮤즈 (Muse)", "state": "대기 중", "note": "AI 연동 주소로 들어오면 시작"},
     })
@@ -47,8 +57,8 @@ if get("/status") is None:
 else:
     print("status already present — skipped")
 
-if get("/tasks") is None:
-    put("/tasks", {
+if get(ROOM + "/tasks") is None:
+    put(ROOM + "/tasks", {
         "hansin": {
             "id": "hansin",
             "title": "남한산성입구역 한신더휴 아르크엘 신혼특공 검토",
@@ -72,5 +82,5 @@ if get("/tasks") is None:
 else:
     print("tasks already present — skipped")
 
-print("--- final root ---")
-print(json.dumps(get(""), ensure_ascii=False, indent=1)[:1200])
+print("--- final room ---")
+print(json.dumps(get(ROOM), ensure_ascii=False, indent=1)[:1200])
